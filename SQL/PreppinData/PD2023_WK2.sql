@@ -1,0 +1,7 @@
+select 
+    TR.TRANSACTION_ID
+    , 'GB'||CHECK_DIGITS||SWIFT_CODE||replace(TR.SORT_CODE, '-', '')||to_char(ACCOUNT_NUMBER) as IBAN
+from PD2023_WK02_TRANSACTIONS as TR
+    left join PD2023_WK02_SWIFT_CODES as SC
+        on TR.BANK = SC.BANK
+;
