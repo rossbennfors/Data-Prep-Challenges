@@ -1,6 +1,3 @@
-SELECT *
-FROM PD2023_WK04_OCTOBER
-;
 WITH all_months AS (
     SELECT 1 AS month_num, id, joining_day, demographic, value FROM PD2023_WK04_JANUARY
     UNION ALL
